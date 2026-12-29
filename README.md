@@ -16,6 +16,7 @@ A Terraform provider that allows you to manage your [Name.com](https://name.com)
 - ✅ Create and manage DNS records (A, AAAA, ANAME, CNAME, MX, NS, SRV, TXT)
 - ✅ Configure nameservers for domains
 - ✅ Set up DNSSEC for domains
+- ✅ Look up the domains in your account with data sources
 - ✅ Built-in rate limiting (20 req/sec and 3000 req/hour by default)
 
 ## Important: Terraform Registry Support
@@ -172,6 +173,11 @@ Detailed documentation for each resource type is available:
 - [DNS Records](docs/resources/record.md)
 - [Domain Nameservers](docs/resources/domain_nameservers.md)
 - [DNSSEC](docs/resources/dnssec.md)
+
+The provider also has read-only data sources:
+
+- [Domains](docs/data-sources/domains.md)
+- [Domain](docs/data-sources/domain.md)
 
 ## Contributing
 

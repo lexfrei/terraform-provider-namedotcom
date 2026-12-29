@@ -4,6 +4,7 @@ import (
 	"context"
 	"testing"
 
+	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
@@ -55,8 +56,21 @@ func TestResourceConfigure(t *testing.T) {
 func TestProviderDataSources(t *testing.T) {
 	t.Parallel()
 
-	if New("test")().DataSources(context.Background()) != nil {
-		t.Error("expected no data sources")
+	want := []string{"namedotcom_domains", "namedotcom_domain"}
+	factories := New("test")().DataSources(context.Background())
+
+	if len(factories) != len(want) {
+		t.Fatalf("got %d data sources, want %d", len(factories), len(want))
+	}
+
+	for idx, factory := range factories {
+		var resp datasource.MetadataResponse
+
+		factory().Metadata(context.Background(), datasource.MetadataRequest{ProviderTypeName: providerTypeName}, &resp)
+
+		if resp.TypeName != want[idx] {
+			t.Errorf("TypeName = %q, want %q", resp.TypeName, want[idx])
+		}
 	}
 }
 

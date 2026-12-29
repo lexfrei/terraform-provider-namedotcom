@@ -148,7 +148,10 @@ func (p *nameDotComProvider) Resources(_ context.Context) []func() resource.Reso
 }
 
 func (p *nameDotComProvider) DataSources(_ context.Context) []func() datasource.DataSource {
-	return nil
+	return []func() datasource.DataSource{
+		NewDomainsDataSource,
+		NewDomainDataSource,
+	}
 }
 
 // resolveCredentials returns the effective username/token, preferring the
@@ -217,9 +220,9 @@ func buildClient(username, token string, perSecond, perHour, timeout types.Int64
 }
 
 // configureClient extracts the *namecom.NameCom client from the data the
-// provider passes to each resource's Configure method. It returns false (and
-// raises no error) when ProviderData is nil, which is the normal state before
-// the provider's own Configure has run.
+// provider passes to the Configure method of each resource and data source. It
+// returns false (and raises no error) when ProviderData is nil, which is the
+// normal state before the provider's own Configure has run.
 func configureClient(providerData any, diags *diag.Diagnostics) (*namecom.NameCom, bool) {
 	if providerData == nil {
 		return nil, false
