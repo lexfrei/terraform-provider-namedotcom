@@ -16,6 +16,11 @@ Currently, this provider supports the following resources:
 - [`namedotcom_domain_nameservers`](resources/domain_nameservers.md)
 - [`namedotcom_record`](resources/record.md)
 
+It also supports the following data sources:
+
+- [`namedotcom_domain`](data-sources/domain.md)
+- [`namedotcom_domains`](data-sources/domains.md)
+
 ## Example Usage
 
 ```hcl
